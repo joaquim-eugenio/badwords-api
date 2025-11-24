@@ -1,7 +1,7 @@
 const express = require("express");
 const fs = require("fs");
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 5000;
 
 // Carrega o JSON uma vez
 const data = JSON.parse(fs.readFileSync("DirtyWords.json", "utf8"));
@@ -19,6 +19,6 @@ app.get("/check", (req, res) => {
   return res.json({ result: exists });
 });
 
-app.listen(port, () => {
+app.listen(port, "0.0.0.0", () => {
   console.log(`API rodando na porta ${port}`);
 });
