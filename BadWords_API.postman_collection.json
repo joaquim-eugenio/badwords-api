@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "Bad Words API",
+    "description": "Collection for testing the Bad Words API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Check Clean Word",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/check?word=hello",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "check"
+          ],
+          "query": [
+            {
+              "key": "word",
+              "value": "hello",
+              "description": "Word to check"
+            }
+          ]
+        },
+        "description": "Test with a clean word that should return false"
+      },
+      "response": []
+    },
+    {
+      "name": "Check Bad Word",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/check?word=damn",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "check"
+          ],
+          "query": [
+            {
+              "key": "word",
+              "value": "damn",
+              "description": "Word to check"
+            }
+          ]
+        },
+        "description": "Test with a bad word that should return true"
+      },
+      "response": []
+    },
+    {
+      "name": "Missing Parameter Error",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/check",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "check"
+          ]
+        },
+        "description": "Test error handling when word parameter is missing"
+      },
+      "response": []
+    },
+    {
+      "name": "Check Multiple Words Example",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/check?word=test",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "check"
+          ],
+          "query": [
+            {
+              "key": "word",
+              "value": "test",
+              "description": "Change this value to test different words"
+            }
+          ]
+        },
+        "description": "Generic request - modify the word parameter to test any word"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://your-repl-url.repl.co",
+      "type": "string"
+    }
+  ]
+}
